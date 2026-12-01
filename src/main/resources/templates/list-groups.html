@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список групп</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        table { border-collapse: collapse; width: 60%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f2f2f2; }
+        a.btn { display:inline-block; padding:6px 12px; background:#0d6efd; color:#fff; text-decoration:none; border-radius:4px; margin:0 4px 16px 0; }
+        a.info { background:#0dcaf0; }
+        a.danger { background:#dc3545; }
+    </style>
+</head>
+<body>
+<h3>Список учебных групп</h3>
+<a class="btn" th:href="@{/addGroupForm}">Добавить группу</a>
+<table>
+    <thead>
+    <tr><th>Название</th><th>Факультет</th><th>Курс</th><th></th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="group : ${groups}">
+        <td th:text="${group.name}"></td>
+        <td th:text="${group.faculty}"></td>
+        <td th:text="${group.course}"></td>
+        <td>
+            <a class="btn info" th:href="@{/showGroupUpdateForm(groupId=${group.id})}">Изменить</a>
+            <a class="btn danger" th:href="@{/deleteGroup(groupId=${group.id})}">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<p><a th:href="@{/list}">Список студентов</a></p>
+</body>
+</html>

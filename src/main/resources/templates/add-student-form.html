@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить студента</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        p { margin: 8px 0; }
+        input { padding: 4px; }
+        button { padding: 8px 16px; background:#0d6efd; color:#fff; border:none; border-radius:4px; }
+    </style>
+</head>
+<body>
+<h3>Добавить / изменить студента</h3>
+<form th:action="@{/saveStudent}" th:object="${student}" method="POST">
+    <input type="hidden" th:field="*{id}"/>
+    <p>Имя: <input type="text" th:field="*{name}"/></p>
+    <p>Фамилия: <input type="text" th:field="*{surname}"/></p>
+    <p>Факультет: <input type="text" th:field="*{faculty}"/></p>
+    <p>Возраст: <input type="number" th:field="*{age}"/></p>
+    <button type="submit">Сохранить</button>
+</form>
+<p><a th:href="@{/list}">Назад к списку</a></p>
+</body>
+</html>
